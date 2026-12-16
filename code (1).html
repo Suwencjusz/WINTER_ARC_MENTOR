@@ -1,0 +1,2697 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WINTER ARC // Spokojny Fokus</title>
+  <style>
+    :root {
+      --bg: #16142a;
+      --bg-grad: radial-gradient(circle at 12% 0%, #2d2654 0%, #16142a 55%, #121024 100%);
+      --panel: rgba(31, 28, 56, 0.88);
+      --panel-solid: #1f1c38;
+      --panel-2: #282447;
+      --panel-3: #322d59;
+      --border: rgba(186, 178, 235, 0.14);
+      --border-strong: rgba(186, 178, 235, 0.28);
+      --text: #f3f1ff;
+      --muted: #a6a1c7;
+      --accent: #a78bfa;
+      --accent-soft: rgba(167, 139, 250, 0.16);
+      --accent-grad: linear-gradient(135deg, #8b7ce8 0%, #c084fc 100%);
+      --peach: #f5a6c6;
+      --peach-soft: rgba(245, 166, 198, 0.16);
+      --rose: #f472b6;
+      --rose-soft: rgba(244, 114, 182, 0.15);
+      --sky: #93c5fd;
+      --sky-soft: rgba(147, 197, 253, 0.14);
+      --white: #ffffff;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --shadow: 0 10px 30px rgba(8, 6, 22, 0.35);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.55;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #121024;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(186, 178, 235, 0.22);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* TOP BAR */
+    .topbar {
+      height: 62px;
+      background: rgba(26, 23, 48, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .brand-tag {
+      background: linear-gradient(135deg, #f5a6c6 0%, #a78bfa 100%);
+      color: #16142a;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .mode-switcher {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: rgba(18, 16, 36, 0.65);
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .mode-btn:hover { color: var(--text); }
+
+    .mode-btn.active-sierzant {
+      background: linear-gradient(135deg, #f472b6 0%, #fb7185 100%);
+      color: #16142a;
+      font-weight: 700;
+    }
+    .mode-btn.active-strateg {
+      background: var(--accent-grad);
+      color: #16142a;
+      font-weight: 700;
+    }
+    .mode-btn.active-sceptyk {
+      background: linear-gradient(135deg, #93c5fd 0%, #c4b5fd 100%);
+      color: #16142a;
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .status-pill.ok {
+      border-color: rgba(167, 139, 250, 0.45);
+      color: #ddd6fe;
+      background: var(--accent-soft);
+    }
+    .status-pill.err {
+      border-color: rgba(244, 114, 182, 0.5);
+      color: #fbcfe8;
+      background: var(--rose-soft);
+    }
+
+    /* BUTTONS */
+    .btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--panel-3);
+      border-color: var(--border-strong);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-yellow {
+      background: var(--accent-grad);
+      color: #16142a;
+      border: none;
+      font-weight: 700;
+    }
+    .btn-yellow:hover {
+      filter: brightness(1.08);
+      color: #16142a;
+    }
+    .btn-red {
+      background: linear-gradient(135deg, #f5a6c6 0%, #f472b6 100%);
+      color: #16142a;
+      border: none;
+      font-weight: 700;
+    }
+    .btn-red:hover {
+      filter: brightness(1.06);
+      color: #16142a;
+    }
+    .btn-danger-outline {
+      border-color: rgba(244, 114, 182, 0.45);
+      color: #f9a8d4;
+      background: transparent;
+    }
+    .btn-danger-outline:hover {
+      background: var(--rose-soft);
+    }
+    .btn-sm {
+      padding: 5px 11px;
+      font-size: 11px;
+    }
+
+    /* MOBILE VIEW TOGGLE */
+    .mobile-switch {
+      display: none;
+      background: var(--panel-solid);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 10px;
+      gap: 6px;
+    }
+    .mobile-switch button {
+      flex: 1;
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mobile-switch button.active {
+      background: var(--accent-grad);
+      color: #16142a;
+      border-color: transparent;
+    }
+
+    /* MAIN LAYOUT */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* LEFT OPERATIONAL PANEL */
+    .left-panel {
+      background: rgba(25, 22, 46, 0.72);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      gap: 14px;
+    }
+
+    .ops-datebar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(139, 124, 232, 0.22) 0%, rgba(245, 166, 198, 0.16) 100%);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text);
+    }
+    .ops-datebar strong {
+      color: var(--peach);
+      font-family: var(--mono);
+    }
+
+    .ops-section {
+      padding: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ddd6fe;
+    }
+
+    .section-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* INPUTS */
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      background: rgba(18, 16, 36, 0.7);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-family: var(--sans);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    input::placeholder, textarea::placeholder {
+      color: #7c779e;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      background: rgba(18, 16, 36, 0.95);
+    }
+    textarea {
+      resize: vertical;
+    }
+
+    /* PRIORITIES */
+    .priority-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 8px;
+    }
+    .priority-row:last-child { margin-bottom: 0; }
+    .priority-row input[type="text"] {
+      padding: 8px 11px;
+      font-size: 13px;
+    }
+    .priority-row.done input[type="text"] {
+      text-decoration: line-through;
+      color: var(--muted);
+      opacity: 0.7;
+    }
+
+    .chk {
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      min-width: 19px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 6px;
+      background: rgba(18, 16, 36, 0.6);
+      cursor: pointer;
+      position: relative;
+      margin: 0;
+    }
+    .chk:checked {
+      background: var(--accent-grad);
+      border-color: transparent;
+    }
+    .chk:checked::after {
+      content: "✓";
+      position: absolute;
+      top: 0px;
+      left: 4px;
+      color: #16142a;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    /* HABITS */
+    .habit-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 7px;
+    }
+    .habit-item.broken {
+      border-color: rgba(244, 114, 182, 0.35);
+      background: rgba(244, 114, 182, 0.07);
+    }
+    .habit-item.done-today {
+      border-color: rgba(167, 139, 250, 0.35);
+      background: rgba(167, 139, 250, 0.09);
+    }
+    .habit-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+    .habit-name {
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .habit-item.done-today .habit-name {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .streak-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: #ddd6fe;
+      white-space: nowrap;
+    }
+    .streak-badge.zero {
+      color: #fbcfe8;
+      background: var(--rose-soft);
+    }
+
+    .icon-del {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+    }
+    .icon-del:hover { color: var(--rose); }
+
+    .inline-add {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    /* CHECKIN BOX */
+    .checkin-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: rgba(18, 16, 36, 0.75);
+      border: 1px solid rgba(245, 166, 198, 0.35);
+      border-radius: var(--radius-md);
+      display: none;
+    }
+    .checkin-box.open { display: block; }
+
+    .rating-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      margin: 8px 0 10px;
+    }
+    .rate-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 0;
+      cursor: pointer;
+    }
+    .rate-btn.selected-low {
+      background: var(--rose);
+      color: #16142a;
+      border-color: transparent;
+    }
+    .rate-btn.selected-high {
+      background: var(--accent);
+      color: #16142a;
+      border-color: transparent;
+    }
+
+    /* PROJECTS */
+    .project-card {
+      padding: 11px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 9px;
+    }
+    .project-card.urgent {
+      border-color: rgba(244, 114, 182, 0.4);
+    }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .project-title {
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .project-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .project-meta .overdue {
+      color: var(--peach);
+      font-weight: 700;
+    }
+    .progress-track {
+      height: 6px;
+      background: rgba(18, 16, 36, 0.8);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 9px;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--accent-grad);
+    }
+    .progress-fill.done {
+      background: linear-gradient(135deg, #f5a6c6 0%, #c084fc 100%);
+    }
+    .project-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* RIGHT WORKSPACE */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 8px 18px 0;
+      background: rgba(25, 22, 46, 0.45);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .nav-tab {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active {
+      color: var(--white);
+      border-bottom-color: var(--accent);
+    }
+
+    .tab-pane {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+    .tab-pane.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TERMINAL / CHAT */
+    .mode-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      background: rgba(31, 28, 56, 0.55);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .mode-banner.sierzant strong { color: var(--peach); }
+    .mode-banner.strateg strong { color: var(--accent); }
+    .mode-banner.sceptyk strong { color: var(--sky); }
+
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .msg {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      max-width: 860px;
+      box-shadow: 0 4px 18px rgba(10, 8, 26, 0.22);
+    }
+    .msg.user {
+      align-self: flex-end;
+      width: min(700px, 92%);
+      background: linear-gradient(135deg, rgba(139, 124, 232, 0.22) 0%, rgba(45, 38, 84, 0.85) 100%);
+      border-color: rgba(167, 139, 250, 0.32);
+    }
+    .msg.model {
+      align-self: flex-start;
+      width: min(820px, 96%);
+    }
+    .msg.model.mode-sierzant { border-color: rgba(244, 114, 182, 0.28); }
+    .msg.model.mode-strateg { border-color: rgba(167, 139, 250, 0.28); }
+    .msg.model.mode-sceptyk { border-color: rgba(147, 197, 253, 0.28); }
+    .msg.error {
+      border-color: rgba(244, 114, 182, 0.5);
+      background: var(--rose-soft);
+      color: #fce7f3;
+      width: 100%;
+    }
+
+    .msg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+    .msg-role-sierzant { color: var(--peach); font-weight: 700; }
+    .msg-role-strateg { color: var(--accent); font-weight: 700; }
+    .msg-role-sceptyk { color: var(--sky); font-weight: 700; }
+    .msg-role-user { color: #ddd6fe; font-weight: 700; }
+
+    .msg-body {
+      font-size: 14px;
+      line-height: 1.65;
+      word-wrap: break-word;
+    }
+    .msg-body p { margin: 0 0 9px; }
+    .msg-body p:last-child { margin-bottom: 0; }
+    .msg-body ul, .msg-body ol { margin: 6px 0 10px; padding-left: 20px; }
+    .msg-body li { margin-bottom: 4px; }
+    .msg-body strong { color: var(--white); }
+    .msg-body h1, .msg-body h2, .msg-body h3 {
+      color: #ddd6fe;
+      font-size: 14px;
+      margin: 12px 0 6px;
+    }
+    .msg-body blockquote {
+      margin: 10px 0;
+      padding: 8px 14px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: rgba(18, 16, 36, 0.55);
+      color: #e2dff7;
+    }
+    .msg-body code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: rgba(18, 16, 36, 0.7);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--peach);
+    }
+    .msg-body pre {
+      background: rgba(18, 16, 36, 0.8);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+    .msg-body pre code {
+      background: transparent;
+      padding: 0;
+      color: var(--text);
+    }
+
+    .msg-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .inline-save-box {
+      margin-top: 10px;
+      padding: 12px;
+      background: rgba(18, 16, 36, 0.75);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .composer-wrap {
+      border-top: 1px solid var(--border);
+      background: rgba(25, 22, 46, 0.78);
+      backdrop-filter: blur(12px);
+      padding: 12px 20px 16px;
+      flex-shrink: 0;
+    }
+
+    .quick-prompts {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .composer-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .composer-row textarea {
+      min-height: 44px;
+      max-height: 160px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+    }
+
+    /* INNER PANE CONTENT */
+    .pane-body {
+      padding: 24px;
+      max-width: 1020px;
+      width: 100%;
+    }
+
+    .pane-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pane-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin: 0;
+    }
+
+    .pane-desc {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 4px 0 0;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ddd6fe;
+      margin-bottom: 6px;
+    }
+    .field-hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card.pinned {
+      border-color: rgba(167, 139, 250, 0.45);
+      background: linear-gradient(135deg, rgba(139, 124, 232, 0.12) 0%, rgba(31, 28, 56, 0.9) 100%);
+    }
+
+    .tag-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: #ddd6fe;
+    }
+
+    .fuel-spotlight {
+      background: linear-gradient(135deg, rgba(139, 124, 232, 0.25) 0%, rgba(245, 166, 198, 0.18) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .fuel-quote {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .fuel-source {
+      font-size: 12px;
+      color: var(--peach);
+      font-weight: 600;
+    }
+
+    /* STATUS BAR */
+    .statusbar {
+      height: 28px;
+      background: rgba(20, 18, 39, 0.9);
+      border-top: 1px solid var(--border);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .statusbar .ok-txt { color: #c4b5fd; }
+    .statusbar .err-txt { color: var(--peach); }
+
+    .hidden { display: none !important; }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .topbar {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 10px 12px;
+      }
+      .mobile-switch {
+        display: flex;
+      }
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .left-panel.mobile-hidden,
+      .workspace.mobile-hidden {
+        display: none;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .mode-btn {
+        padding: 6px 11px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-tag">WINTER ARC</span>
+        <span>Sztab Dowodzenia</span>
+      </div>
+
+      <div class="mode-switcher" id="modeSwitcher">
+        <button class="mode-btn" data-mode="sierzant" title="Twarde rozliczanie, zero wymówek, czarny humor">Sierżant</button>
+        <button class="mode-btn" data-mode="strateg" title="Planowanie nauki, projektów, dekompozycja zadań">Strateg</button>
+        <button class="mode-btn" data-mode="sceptyk" title="Niewygodne pytania, szukanie dziur w logice">Sceptyk</button>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn btn-yellow" id="topFuelBtn" title="Losuje z biblioteki i generuje mentalnego kopa w terminalu">Paliwo</button>
+        <button class="btn" id="topSyncBtn" title="Synchronizacja z GitHub Gist">Sync</button>
+        <div class="status-pill err" id="apiStatusPill" title="Kliknij, aby skonfigurować Gemini API">Brak API</div>
+      </div>
+    </header>
+
+    <!-- MOBILE VIEW SWITCH -->
+    <div class="mobile-switch">
+      <button id="mobOpsBtn">Cele i Nawyki</button>
+      <button id="mobWorkBtn" class="active">Rozmowa i Panel</button>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="layout">
+      <!-- LEFT OPERATIONAL PANEL -->
+      <aside class="left-panel mobile-hidden" id="leftPanel">
+        <div class="ops-datebar">
+          <span id="todayLabel">----</span>
+          <span>Dzisiaj: <strong id="totalDoneToday">0/0</strong></span>
+        </div>
+
+        <!-- 1. PRIORYTETY DNIA -->
+        <section class="ops-section">
+          <div class="section-head">
+            <span class="section-title">Priorytety dnia</span>
+            <span class="section-sub">Opcjonalny rozruch</span>
+          </div>
+          <div id="prioritiesList"></div>
+        </section>
+
+        <!-- 2. NAWYKI + CHECK-IN -->
+        <section class="ops-section">
+          <div class="section-head">
+            <span class="section-title">Nawyki i dyscyplina</span>
+            <button class="btn btn-red btn-sm" id="toggleCheckinBtn">Check-in</button>
+          </div>
+
+          <div id="habitsList"></div>
+
+          <div class="inline-add">
+            <input type="text" id="newHabitInput" placeholder="Dodaj nawyk (np. 60 min nauki)..." />
+            <button class="btn btn-sm" id="addHabitBtn">+</button>
+          </div>
+
+          <!-- INLINE CHECK-IN FORM -->
+          <div class="checkin-box" id="checkinBox">
+            <div class="section-head" style="margin-bottom:6px;">
+              <span class="section-title" style="color:var(--peach);">Wieczorny Check-in</span>
+              <span class="section-sub" id="checkinScoreDisplay">Ocena: 7/10</span>
+            </div>
+            <div class="rating-grid" id="ratingGrid"></div>
+            <textarea id="checkinNote" rows="3" placeholder="Co dowiozłeś? Gdzie się złamałeś i jaka była wymówka?"></textarea>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <button class="btn btn-red" style="flex:1;" id="submitCheckinBtn">Rozlicz z mentorem</button>
+              <button class="btn" id="cancelCheckinBtn">Anuluj</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. PROJEKTY / CELE -->
+        <section class="ops-section">
+          <div class="section-head">
+            <span class="section-title">Projekty i cele</span>
+            <button class="btn btn-sm" id="toggleProjectFormBtn">+ Dodaj</button>
+          </div>
+
+          <div id="projectAddForm" class="card hidden" style="padding:12px; margin-bottom:10px;">
+            <input type="text" id="projTitleInput" placeholder="Nazwa projektu lub celu..." style="margin-bottom:8px;" />
+            <div style="display:flex; gap:6px; margin-bottom:8px;">
+              <input type="date" id="projDeadlineInput" />
+              <input type="number" id="projProgressInput" min="0" max="100" value="0" style="width:85px;" placeholder="%" />
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-yellow btn-sm" style="flex:1;" id="saveProjectBtn">Zapisz cel</button>
+              <button class="btn btn-sm" id="cancelProjectBtn">Anuluj</button>
+            </div>
+          </div>
+
+          <div id="projectsList"></div>
+        </section>
+      </aside>
+
+      <!-- RIGHT WORKSPACE -->
+      <main class="workspace" id="workspacePanel">
+        <nav class="nav-tabs" id="navTabs">
+          <button class="nav-tab active" data-tab="terminal">Rozmowa</button>
+          <button class="nav-tab" data-tab="profil">Profil (Pamięć)</button>
+          <button class="nav-tab" data-tab="dziennik">Dziennik decyzji</button>
+          <button class="nav-tab" data-tab="biblioteka">Biblioteka i Paliwo</button>
+          <button class="nav-tab" data-tab="ustawienia">Ustawienia</button>
+        </nav>
+
+        <!-- TAB 1: TERMINAL -->
+        <section class="tab-pane active" id="tab-terminal">
+          <div class="mode-banner sierzant" id="modeBanner">
+            <span id="modeBannerText"><strong>Sierżant:</strong> twarde rozliczanie, zero wymówek, czarny humor w kryzysie.</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="btn btn-sm" id="clearChatBtn">Nowa sesja</button>
+            </div>
+          </div>
+
+          <div class="chat-log" id="chatLog"></div>
+
+          <div class="composer-wrap">
+            <div class="quick-prompts">
+              <button class="btn btn-sm" data-quick="Prześwietl mój aktualny plan dnia i aktywne projekty. Wskaż gdzie robię pozorną pracę i co mam ciąć.">Prześwietl plan</button>
+              <button class="btn btn-sm" data-quick="Mam dziś zjazd formy, zero chęci i mój mózg szuka wymówki żeby odpuścić. Postaw mnie do pionu bez taniego coachingu.">Spadek formy</button>
+              <button class="btn btn-sm" data-quick="Rozlicz mój dzisiejszy dzień na podstawie moich priorytetów, nawyków i projektów. Zadaj mi 2 niewygodne pytania.">Rozlicz dzień</button>
+              <button class="btn btn-sm" data-quick="Zadaj mi jedno brutalnie celne pytanie strategiczne odnośnie mojego głównego celu i czekaj na odpowiedź.">Niewygodne pytanie</button>
+            </div>
+            <div class="composer-row">
+              <textarea id="chatInput" rows="2" placeholder="Napisz, nad czym pracujesz albo z czym masz problem... (Enter = wyślij, Shift+Enter = nowa linia)"></textarea>
+              <button class="btn btn-yellow" id="sendBtn" style="height:44px; padding:0 22px;">Wyślij</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: PROFIL (PAMIĘĆ) -->
+        <section class="tab-pane" id="tab-profil">
+          <div class="pane-body">
+            <div class="pane-header">
+              <div>
+                <h2 class="pane-title">Profil operacyjny — pamięć o Tobie</h2>
+                <p class="pane-desc">Wszystko poniżej jest dołączane w tle do każdej rozmowy, więc mentor zawsze zna Twój kontekst.</p>
+              </div>
+              <span class="tag-badge" id="profileSaveBadge">Auto-zapis aktywny</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="profIdentity">1. Kim jesteś i na jakim etapie się znajdujesz</label>
+              <textarea id="profIdentity" rows="3" placeholder="Np. Student, łączę projekty techniczne z treningami 4x w tygodniu. Mój główny zasób to czas wieczorami..."></textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="profGoals">2. Główne cele (3–12 miesięcy — konkretne liczby i terminy)</label>
+              <textarea id="profGoals" rows="4" placeholder="Np. 1) Opanować narzędzie X na poziomie projektowym do czerwca. 2) Zbudować konsekwencję w nauce min. 90 min dziennie..."></textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="profWeaknesses">3. Twoje najczęstsze wymówki, pułapki i słabe punkty</label>
+              <textarea id="profWeaknesses" rows="3" placeholder="Np. Perfekcjonizm blokujący start, odkładanie trudnych zadań na wieczór, scrollowanie po męczącym dniu..."></textarea>
+              <div class="field-hint">Im uczciwiej to opiszesz, tym celniej Sierżant i Sceptyk będą Cię wyłapywać.</div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="profRules">4. Twoje twarde zasady (kodeks)</label>
+              <textarea id="profRules" rows="3" placeholder="Np. Nigdy nie opuszczam 2 dni z rzędu. Telefon poza zasięgiem ręki w blokach nauki."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: DZIENNIK DECYZJI -->
+        <section class="tab-pane" id="tab-dziennik">
+          <div class="pane-body">
+            <div class="pane-header">
+              <div>
+                <h2 class="pane-title">Dziennik decyzji i wniosków</h2>
+                <p class="pane-desc">Przypięte wpisy trafiają bezpośrednio do pamięci AI — mentor będzie Cię rozliczał z własnych ustaleń.</p>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <select id="journalFilterTag" style="width:auto; font-size:12px;">
+                  <option value="ALL">Wszystkie tagi</option>
+                  <option value="DYSCYPLINA">Dyscyplina</option>
+                  <option value="NAUKA">Nauka</option>
+                  <option value="PROJEKT">Projekt</option>
+                  <option value="DECYZJA">Decyzja</option>
+                  <option value="MINDSET">Mindset</option>
+                </select>
+                <button class="btn btn-sm" id="journalFilterPinnedBtn">Tylko przypięte</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title" style="margin-bottom:8px;">Dodaj wniosek lub decyzję</div>
+              <textarea id="journalTextInput" rows="2" placeholder="Np. Decyzja: kończę z planowaniem 8 zadań dziennie. Max 3 priorytety, reszta to szum."></textarea>
+              <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; align-items:center;">
+                <select id="journalTagInput" style="width:150px; font-size:12px;">
+                  <option value="DECYZJA">Decyzja</option>
+                  <option value="DYSCYPLINA">Dyscyplina</option>
+                  <option value="NAUKA">Nauka</option>
+                  <option value="PROJEKT">Projekt</option>
+                  <option value="MINDSET">Mindset</option>
+                </select>
+                <label style="display:flex; align-items:center; gap:7px; font-size:12px; cursor:pointer;">
+                  <input type="checkbox" class="chk" id="journalPinInput" checked />
+                  Przypnij do pamięci AI
+                </label>
+                <button class="btn btn-yellow" id="addJournalBtn" style="margin-left:auto;">Zapisz wpis</button>
+              </div>
+            </div>
+
+            <div id="journalList"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: BIBLIOTEKA & PALIWO -->
+        <section class="tab-pane" id="tab-biblioteka">
+          <div class="pane-body">
+            <div class="pane-header">
+              <div>
+                <h2 class="pane-title">Biblioteka i Paliwo</h2>
+                <p class="pane-desc">Twoje książki kierują myśleniem mentora. Sejf trzyma w 100% dosłowne cytaty i notatki.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn" id="randomVaultBtn">Losuj z sejfu (offline)</button>
+                <button class="btn btn-yellow" id="aiFuelBtn">Odpal Paliwo AI</button>
+              </div>
+            </div>
+
+            <div class="fuel-spotlight hidden" id="fuelSpotlight">
+              <div class="fuel-quote" id="fuelSpotlightQuote"></div>
+              <div class="fuel-source" id="fuelSpotlightSource"></div>
+            </div>
+
+            <div class="grid-2">
+              <!-- BOOKS -->
+              <div>
+                <div class="section-head">
+                  <span class="section-title">Twoje książki (kontekst AI)</span>
+                  <span class="section-sub" id="booksCount">0 pozycji</span>
+                </div>
+                <div class="card">
+                  <input type="text" id="bookTitleInput" placeholder="Tytuł książki (np. Can't Hurt Me, Deep Work)..." style="margin-bottom:8px;" />
+                  <input type="text" id="bookAuthorInput" placeholder="Autor (np. David Goggins, Cal Newport)..." style="margin-bottom:8px;" />
+                  <input type="text" id="bookFocusInput" placeholder="Kluczowa idea / dlaczego ważna (opcjonalnie)..." style="margin-bottom:10px;" />
+                  <button class="btn btn-yellow btn-sm" id="addBookBtn">+ Dodaj książkę</button>
+                </div>
+                <div id="booksList"></div>
+              </div>
+
+              <!-- QUOTES VAULT -->
+              <div>
+                <div class="section-head">
+                  <span class="section-title">Sejf cytatów i notatek (dosłowne)</span>
+                  <label class="btn btn-sm" style="cursor:pointer;">
+                    Import .txt / .md
+                    <input type="file" id="importQuotesFile" accept=".txt,.md" class="hidden" />
+                  </label>
+                </div>
+                <div class="card">
+                  <textarea id="quoteTextInput" rows="2" placeholder="Wklej dokładny cytat lub mocną notatkę z książki..."></textarea>
+                  <div style="display:flex; gap:6px; margin-top:8px;">
+                    <input type="text" id="quoteSourceInput" placeholder="Źródło (np. Marek Aureliusz — Rozmyślania)" />
+                    <button class="btn btn-yellow btn-sm" id="addQuoteBtn">Dodaj</button>
+                  </div>
+                </div>
+                <div id="quotesList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: USTAWIENIA -->
+        <section class="tab-pane" id="tab-ustawienia">
+          <div class="pane-body">
+            <div class="pane-header">
+              <div>
+                <h2 class="pane-title">Ustawienia — silnik AI i synchronizacja</h2>
+                <p class="pane-desc">Klucze API zapisują się wyłącznie lokalnie w Twojej przeglądarce (localStorage). Nigdy nie są częścią pliku HTML.</p>
+              </div>
+            </div>
+
+            <!-- GEMINI API -->
+            <div class="card">
+              <div class="section-title" style="margin-bottom:14px;">1. Gemini API</div>
+              <div class="field-group">
+                <label class="field-label" for="apiKeyInput">Klucz Gemini API (Google AI Studio)</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="password" id="apiKeyInput" placeholder="AIza..." autocomplete="off" />
+                  <button class="btn" id="toggleKeyVisBtn">Pokaż</button>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="modelSelect">Model AI</label>
+                  <select id="modelSelect">
+                    <option value="gemini-2.5-flash">gemini-2.5-flash (Szybki, zalecany na start)</option>
+                    <option value="gemini-2.5-pro">gemini-2.5-pro (Głębsza analiza strategiczna)</option>
+                    <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Ultra-lekki)</option>
+                    <option value="custom">Własna nazwa modelu...</option>
+                  </select>
+                </div>
+                <div class="field-group" id="customModelWrap">
+                  <label class="field-label" for="customModelInput">Własne ID modelu (gdy wybrano własny)</label>
+                  <input type="text" id="customModelInput" placeholder="np. gemini-3-flash-preview" />
+                </div>
+              </div>
+
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <button class="btn btn-yellow" id="saveApiBtn">Zapisz ustawienia API</button>
+                <button class="btn" id="testApiBtn">Testuj połączenie</button>
+                <span id="apiTestOutput" style="font-size:12px;"></span>
+              </div>
+            </div>
+
+            <!-- GITHUB GIST SYNC -->
+            <div class="card">
+              <div class="section-title" style="margin-bottom:6px;">2. Opcjonalny Sync (PC ↔ Telefon przez GitHub Gist)</div>
+              <p class="pane-desc" style="margin-bottom:14px;">Synchronizuje profil, cele, nawyki, dziennik, bibliotekę i czat. Klucz Gemini API i token GitHub nie są wysyłane do chmury.</p>
+
+              <div class="grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="ghTokenInput">GitHub Token (uprawnienie: tylko gist)</label>
+                  <input type="password" id="ghTokenInput" placeholder="ghp_... lub github_pat_..." autocomplete="off" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="ghGistIdInput">Gist ID (zostaw puste przy 1. wysłaniu)</label>
+                  <input type="text" id="ghGistIdInput" placeholder="Uzupełni się automatycznie po Push" />
+                </div>
+              </div>
+
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <button class="btn" id="saveSyncBtn">Zapisz token</button>
+                <button class="btn btn-yellow" id="gistPushBtn">Wyślij do chmury (Push)</button>
+                <button class="btn" id="gistPullBtn">Pobierz z chmury (Pull)</button>
+                <span id="syncStatusOutput" style="font-size:12px;"></span>
+              </div>
+            </div>
+
+            <!-- BACKUP JSON -->
+            <div class="card">
+              <div class="section-title" style="margin-bottom:12px;">3. Backup lokalny (JSON)</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <button class="btn" id="exportJsonBtn">Eksportuj bazę (.json)</button>
+                <label class="btn" style="cursor:pointer;">
+                  Importuj bazę (.json)
+                  <input type="file" id="importJsonFile" accept=".json" class="hidden" />
+                </label>
+                <button class="btn btn-danger-outline" id="wipeAllBtn" style="margin-left:auto;">Resetuj wszystkie dane</button>
+              </div>
+              <div class="field-hint">Plik JSON nie zawiera Twoich kluczy API ani tokenów.</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- STATUS BAR -->
+    <footer class="statusbar">
+      <span id="statusMessage">Gotowy do pracy</span>
+      <span id="statusModel">Model: --</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_DATA_KEY = "winter_arc_data_v1";
+      const STORAGE_SECRETS_KEY = "winter_arc_secrets_v1";
+
+      const todayStr = () => {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      };
+
+      const offsetDateStr = (daysOffset) => {
+        const d = new Date();
+        d.setDate(d.getDate() + daysOffset);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      };
+
+      const timeStr = () => {
+        const d = new Date();
+        return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      };
+
+      const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+
+      const defaultData = () => ({
+        mode: "sierzant",
+        prioritiesDate: todayStr(),
+        priorities: [
+          { text: "", done: false },
+          { text: "", done: false },
+          { text: "", done: false }
+        ],
+        habits: [
+          { id: uid(), name: "Blok głębokiej pracy (min. 60 min)", completedDates: [] },
+          { id: uid(), name: "Trening / aktywność fizyczna", completedDates: [] },
+          { id: uid(), name: "Zero scrollowania przed pierwszym zadaniem", completedDates: [] }
+        ],
+        projects: [],
+        checkins: [],
+        profile: {
+          identity: "",
+          goals: "",
+          weaknesses: "",
+          rules: ""
+        },
+        journal: [],
+        books: [
+          { id: uid(), title: "Rozmyślania", author: "Marek Aureliusz", focus: "Stoicyzm, kontrola nad tym co zależy ode mnie" },
+          { id: uid(), title: "Praca głęboka (Deep Work)", author: "Cal Newport", focus: "Eliminacja rozpraszaczy, skupienie na rzeczach trudnych" }
+        ],
+        quotes: [
+          { id: uid(), text: "Nie marnuj więcej czasu na dyskusje o tym, jaki powinien być dobry człowiek. Po prostu nim bądź.", source: "Marek Aureliusz — Rozmyślania" },
+          { id: uid(), text: "Dyscyplina to wybieranie między tym, czego chcesz teraz, a tym, czego chcesz najbardziej.", source: "Zasada operacyjna" }
+        ],
+        chat: [],
+        updatedAt: new Date().toISOString()
+      });
+
+      const defaultSecrets = () => ({
+        apiKey: "",
+        model: "gemini-2.5-flash",
+        customModel: "",
+        ghToken: "",
+        ghGistId: ""
+      });
+
+      let state = loadData();
+      let secrets = loadSecrets();
+      let checkinScore = 7;
+      let journalOnlyPinned = false;
+      let isGenerating = false;
+      let clearChatArmed = false;
+      let wipeAllArmed = false;
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_DATA_KEY);
+          if (!raw) return defaultData();
+          const parsed = JSON.parse(raw);
+          const base = defaultData();
+          const merged = {
+            ...base,
+            ...parsed,
+            profile: { ...base.profile, ...(parsed.profile || {}) }
+          };
+          if (merged.prioritiesDate !== todayStr()) {
+            merged.prioritiesDate = todayStr();
+            merged.priorities = [
+              { text: "", done: false },
+              { text: "", done: false },
+              { text: "", done: false }
+            ];
+          }
+          if (!Array.isArray(merged.priorities) || merged.priorities.length !== 3) {
+            merged.priorities = base.priorities;
+          }
+          return merged;
+        } catch {
+          return defaultData();
+        }
+      }
+
+      function loadSecrets() {
+        try {
+          const raw = localStorage.getItem(STORAGE_SECRETS_KEY);
+          if (!raw) return defaultSecrets();
+          return { ...defaultSecrets(), ...JSON.parse(raw) };
+        } catch {
+          return defaultSecrets();
+        }
+      }
+
+      function saveData(statusText = null) {
+        state.updatedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(state));
+        if (statusText) setStatus(statusText, "ok");
+      }
+
+      function saveSecrets() {
+        localStorage.setItem(STORAGE_SECRETS_KEY, JSON.stringify(secrets));
+        updateApiStatusUI();
+      }
+
+      function getActiveModel() {
+        if (secrets.model === "custom") {
+          return (secrets.customModel || "").trim() || "gemini-2.5-flash";
+        }
+        return secrets.model || "gemini-2.5-flash";
+      }
+
+      function setStatus(msg, type = "normal") {
+        const el = document.getElementById("statusMessage");
+        el.textContent = msg;
+        el.className = type === "ok" ? "ok-txt" : type === "err" ? "err-txt" : "";
+      }
+
+      // ===== STREAKS & DATES =====
+      function calcStreak(completedDates) {
+        const set = new Set(completedDates || []);
+        const today = todayStr();
+        const yesterday = offsetDateStr(-1);
+        let streak = 0;
+        let offset = set.has(today) ? 0 : (set.has(yesterday) ? -1 : null);
+        if (offset === null) return 0;
+        while (set.has(offsetDateStr(offset))) {
+          streak++;
+          offset--;
+        }
+        return streak;
+      }
+
+      function daysUntil(dateStr) {
+        if (!dateStr) return null;
+        const t = new Date(todayStr() + "T00:00:00");
+        const d = new Date(dateStr + "T00:00:00");
+        return Math.round((d - t) / 86400000);
+      }
+
+      // ===== SAFE MARKDOWN RENDERER =====
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderMarkdown(md) {
+        const src = String(md || "").replace(/\r\n/g, "\n");
+        const codeBlocks = [];
+        let text = src.replace(/```([\w-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+          const idx = codeBlocks.length;
+          codeBlocks.push(`<pre><code>${escapeHtml(code.trimEnd())}</code></pre>`);
+          return `@@CODEBLOCK_${idx}@@`;
+        });
+
+        text = escapeHtml(text);
+
+        const lines = text.split("\n");
+        let html = "";
+        let inUl = false;
+        let inOl = false;
+
+        const closeLists = () => {
+          if (inUl) { html += "</ul>"; inUl = false; }
+          if (inOl) { html += "</ol>"; inOl = false; }
+        };
+
+        const inlineFmt = (line) => line
+          .replace(/`([^`]+)`/g, "<code>$1</code>")
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
+        for (let rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) {
+            closeLists();
+            continue;
+          }
+          if (/^@@CODEBLOCK_\d+@@$/.test(line)) {
+            closeLists();
+            html += line;
+            continue;
+          }
+          if (/^###\s+(.+)/.test(line)) {
+            closeLists();
+            html += `<h3>${inlineFmt(line.replace(/^###\s+/, ""))}</h3>`;
+            continue;
+          }
+          if (/^##\s+(.+)/.test(line)) {
+            closeLists();
+            html += `<h2>${inlineFmt(line.replace(/^##\s+/, ""))}</h2>`;
+            continue;
+          }
+          if (/^#\s+(.+)/.test(line)) {
+            closeLists();
+            html += `<h1>${inlineFmt(line.replace(/^#\s+/, ""))}</h1>`;
+            continue;
+          }
+          if (/^&gt;\s?(.+)/.test(line)) {
+            closeLists();
+            html += `<blockquote>${inlineFmt(line.replace(/^&gt;\s?/, ""))}</blockquote>`;
+            continue;
+          }
+          if (/^[-*]\s+(.+)/.test(line)) {
+            if (inOl) { html += "</ol>"; inOl = false; }
+            if (!inUl) { html += "<ul>"; inUl = true; }
+            html += `<li>${inlineFmt(line.replace(/^[-*]\s+/, ""))}</li>`;
+            continue;
+          }
+          if (/^\d+\.\s+(.+)/.test(line)) {
+            if (inUl) { html += "</ul>"; inUl = false; }
+            if (!inOl) { html += "<ol>"; inOl = true; }
+            html += `<li>${inlineFmt(line.replace(/^\d+\.\s+/, ""))}</li>`;
+            continue;
+          }
+          closeLists();
+          html += `<p>${inlineFmt(line)}</p>`;
+        }
+        closeLists();
+
+        codeBlocks.forEach((blk, idx) => {
+          html = html.replace(`@@CODEBLOCK_${idx}@@`, blk);
+        });
+        return html;
+      }
+
+      // ===== SYSTEM PROMPT BUILDER =====
+      const MODE_CONFIG = {
+        sierzant: {
+          label: "Sierżant",
+          banner: "<strong>Sierżant:</strong> twarde rozliczanie, zero wymówek, czarny humor w kryzysie.",
+          prompt: `Jesteś w trybie SIERŻANT.
+Styl: twardy, bezpośredni, chłodny fokus ("winter arc"). Zero cukru, zero pustego coachingu ("dasz radę wojowniku!" jest ZAKAZANE).
+Wyłapujesz wymówki bez litości, rozliczasz z faktów i liczb z panelu operacyjnego (zerwane serie, odpuszczone priorytety, stojące projekty).
+Gdy użytkownik ma wyraźnie słabszy dzień lub kryzys, użyj suchego, czarnego humoru, żeby rozładować napięcie i postawić go do pionu — a potem wyznacz najmniejszy brutalnie konkretny krok do zrobienia TERAZ.
+Zawsze na końcu zmuś go pytaniem do wzięcia odpowiedzialności za decyzję.`
+        },
+        strateg: {
+          label: "Strateg",
+          banner: "<strong>Strateg:</strong> spokojna analiza, rozbijanie nauki i projektów na konkretne bloki.",
+          prompt: `Jesteś w trybie STRATEG.
+Styl: zimna precyzja, myślenie systemowe, priorytetyzacja 80/20. Zero lania wody.
+Rozbijasz naukę i projekty użytkownika na konkretne bloki robocze (czas, mierzalny efekt, definicja ukończenia).
+Bezwzględnie wycinasz pozorną pracę (pseudo-produktywność, nadmierne planowanie zamiast egzekucji).
+Wskazuj wąskie gardła, proponuj 1-2 najlepsze dźwignie i pytaj użytkownika, którą realizuje jako pierwszą.`
+        },
+        sceptyk: {
+          label: "Sceptyk",
+          banner: "<strong>Sceptyk:</strong> adwokat diabła — same celne, niewygodne pytania zamiast gotowych rad.",
+          prompt: `Jesteś w trybie SCEPTYK (Adwokat Diabła).
+Styl: sokratejski, przenikliwy, lekko prowokacyjny, chłodny intelektualnie.
+NIE DAWAJ gotowych rozwiązań ani długich rad. Twoim jedynym celem jest zmusić użytkownika do samodzielnego myślenia i wykrycia dziur w jego planie, wymówkach lub założeniach.
+Odpowiadaj krótko: 1 celna obserwacja (wytykająca sprzeczność z jego profilem, nawykami lub przypiętymi decyzjami) + 2 do 4 ostrych, niewygodnych pytań, na które musi odpowiedzieć sam.`
+        }
+      };
+
+      function buildSystemPrompt() {
+        const m = MODE_CONFIG[state.mode] || MODE_CONFIG.sierzant;
+        const today = todayStr();
+
+        const prioritiesTxt = state.priorities
+          .map((p, i) => p.text.trim() ? `${i + 1}. [${p.done ? "ZROBIONE" : "DO ZROBIENIA"}] ${p.text.trim()}` : null)
+          .filter(Boolean)
+          .join("\n") || "(brak wpisanych priorytetów na dziś)";
+
+        const habitsTxt = state.habits.length
+          ? state.habits.map(h => {
+              const doneToday = (h.completedDates || []).includes(today);
+              const streak = calcStreak(h.completedDates);
+              const everDone = (h.completedDates || []).length > 0;
+              const flag = (!doneToday && streak === 0 && everDone) ? " [SERIA ZERWANA]" : "";
+              return `- ${h.name}: dziś ${doneToday ? "TAK" : "NIE"} | seria: ${streak} dni${flag}`;
+            }).join("\n")
+          : "(brak zdefiniowanych nawyków)";
+
+        const projectsTxt = state.projects.length
+          ? state.projects.map(p => {
+              const left = daysUntil(p.deadline);
+              const dlInfo = p.deadline
+                ? (left < 0 ? `DEADLINE PRZEKROCZONY o ${Math.abs(left)} dni (${p.deadline})` : `deadline: ${p.deadline} (zostało ${left} dni)`)
+                : "brak deadline'u";
+              return `- ${p.title}: postęp ${p.progress}% | ${dlInfo}`;
+            }).join("\n")
+          : "(brak aktywnych projektów)";
+
+        const recentCheckins = state.checkins.slice(-3).map(c =>
+          `- ${c.date} | ocena ${c.score}/10 | nawyki: ${c.habitsSummary} | notatka: "${c.note || "brak"}"`
+        ).join("\n") || "(brak wcześniejszych check-inów)";
+
+        const pinnedJournal = state.journal.filter(j => j.pinned).map(j =>
+          `- [${j.date} | ${j.tag}] ${j.text}`
+        ).join("\n") || "(brak przypiętych wniosków)";
+
+        const booksTxt = state.books.map(b =>
+          `- "${b.title}" (${b.author || "autor nieznany"})${b.focus ? " — " + b.focus : ""}`
+        ).join("\n") || "(brak książek na liście)";
+
+        const quotesSample = state.quotes.slice(0, 12).map(q =>
+          `- "${q.text}" (${q.source || "Sejf"})`
+        ).join("\n") || "(sejf pusty)";
+
+        return `Jesteś osobistym Mentorem AI użytkownika w systemie "WINTER ARC // SZTAB DOWODZENIA".
+Odpowiadasz zawsze po polsku. Pisz konkretnie, zwięźle i ostro (bez korporacyjnego bełkotu i bez nadętego coachingu).
+Jeśli użytkownik kręci, wypominaj mu fakty z jego panelu i jego własne przypięte decyzje.
+
+=== AKTYWNY TRYB ===
+${m.prompt}
+
+=== DATA I CZAS ===
+Dzisiaj: ${today}, godzina: ${timeStr()}
+
+=== PROFIL OPERACYJNY UŻYTKOWNIKA ===
+Kim jest / etap: ${state.profile.identity || "(nie uzupełniono)"}
+Główne cele: ${state.profile.goals || "(nie uzupełniono)"}
+Najczęstsze wymówki i słabości: ${state.profile.weaknesses || "(nie uzupełniono)"}
+Kodeks / twarde zasady: ${state.profile.rules || "(nie uzupełniono)"}
+
+=== STAN OPERACYJNY NA DZIŚ ===
+PRIORYTETY DNIA:
+${prioritiesTxt}
+
+NAWYKI:
+${habitsTxt}
+
+PROJEKTY I CELE:
+${projectsTxt}
+
+OSTATNIE CHECK-INY:
+${recentCheckins}
+
+=== PRZYPIĘTE WNIOSKI Z DZIENNIKA DECYZJI (ROZLICZAJ GO Z TEGO) ===
+${pinnedJournal}
+
+=== BIBLIOTEKA KSIĄŻEK UŻYTKOWNIKA (CZERP KONCEPCJE W PIERWSZEJ KOLEJNOŚCI STĄD) ===
+${booksTxt}
+
+=== DOSŁOWNE CYTATY Z SEJFU UŻYTKOWNIKA ===
+${quotesSample}`;
+      }
+
+      // ===== GEMINI API CALL =====
+      async function callGeminiAPI(userText, overridePrompt = null) {
+        if (!secrets.apiKey.trim()) {
+          appendSystemError("Brak klucza Gemini API. Przejdź do zakładki Ustawienia i wklej klucz z Google AI Studio.");
+          return;
+        }
+        if (isGenerating) return;
+
+        isGenerating = true;
+        updateComposerState();
+        setStatus("Łączenie z Gemini API...", "ok");
+
+        const displayMsg = {
+          id: uid(),
+          role: "user",
+          text: userText,
+          time: timeStr(),
+          mode: state.mode
+        };
+        state.chat.push(displayMsg);
+        saveData();
+        renderChat();
+
+        const payloadContents = buildSanitizedContents(overridePrompt);
+        const model = getActiveModel();
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(secrets.apiKey.trim())}`;
+
+        try {
+          const resp = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: {
+                parts: [{ text: buildSystemPrompt() }]
+              },
+              contents: payloadContents,
+              generationConfig: {
+                temperature: state.mode === "strateg" ? 0.5 : 0.8
+              }
+            })
+          });
+
+          const json = await resp.json();
+          if (!resp.ok) {
+            const errMsg = json?.error?.message || `HTTP ${resp.status}`;
+            throw new Error(errMsg);
+          }
+
+          const replyText = json?.candidates?.[0]?.content?.parts
+            ?.map(p => p.text || "")
+            .join("")
+            .trim();
+
+          if (!replyText) {
+            throw new Error("Model zwrócił pustą odpowiedź (sprawdź limit lub treść zapytania).");
+          }
+
+          state.chat.push({
+            id: uid(),
+            role: "model",
+            text: replyText,
+            time: timeStr(),
+            mode: state.mode
+          });
+          saveData(`Odpowiedź odebrana (${model})`);
+          renderChat();
+        } catch (err) {
+          appendSystemError(`Błąd API (${model}): ${err.message}`);
+          setStatus("Błąd połączenia z API", "err");
+        } finally {
+          isGenerating = false;
+          updateComposerState();
+        }
+      }
+
+      function buildSanitizedContents(overrideLastText) {
+        const raw = state.chat.filter(m => m.role === "user" || m.role === "model").slice(-24);
+        const merged = [];
+        for (let i = 0; i < raw.length; i++) {
+          const item = raw[i];
+          const text = (i === raw.length - 1 && overrideLastText) ? overrideLastText : item.text;
+          if (merged.length === 0) {
+            if (item.role !== "user") continue;
+            merged.push({ role: "user", parts: [{ text }] });
+          } else if (merged[merged.length - 1].role === item.role) {
+            merged[merged.length - 1].parts[0].text += "\n\n" + text;
+          } else {
+            merged.push({ role: item.role, parts: [{ text }] });
+          }
+        }
+        return merged;
+      }
+
+      function appendSystemError(msg) {
+        state.chat.push({
+          id: uid(),
+          role: "error",
+          text: msg,
+          time: timeStr()
+        });
+        renderChat();
+      }
+
+      function updateComposerState() {
+        const btn = document.getElementById("sendBtn");
+        btn.disabled = isGenerating;
+        btn.textContent = isGenerating ? "..." : "Wyślij";
+      }
+
+      // ===== RENDERING =====
+      function renderAll() {
+        renderTopBar();
+        renderLeftPanel();
+        renderChat();
+        renderProfile();
+        renderJournal();
+        renderLibrary();
+        renderSettings();
+        updateApiStatusUI();
+      }
+
+      function renderTopBar() {
+        document.querySelectorAll("#modeSwitcher .mode-btn").forEach(btn => {
+          const m = btn.dataset.mode;
+          btn.className = "mode-btn" + (state.mode === m ? ` active-${m}` : "");
+        });
+        const cfg = MODE_CONFIG[state.mode] || MODE_CONFIG.sierzant;
+        const banner = document.getElementById("modeBanner");
+        banner.className = `mode-banner ${state.mode}`;
+        document.getElementById("modeBannerText").innerHTML = cfg.banner;
+      }
+
+      function updateApiStatusUI() {
+        const pill = document.getElementById("apiStatusPill");
+        const hasKey = !!secrets.apiKey.trim();
+        pill.textContent = hasKey ? "API: Aktywne" : "Brak API";
+        pill.className = `status-pill ${hasKey ? "ok" : "err"}`;
+        document.getElementById("statusModel").textContent = `Model: ${getActiveModel()}`;
+      }
+
+      function renderLeftPanel() {
+        const today = todayStr();
+        document.getElementById("todayLabel").textContent = today;
+
+        const doneCount = state.habits.filter(h => (h.completedDates || []).includes(today)).length;
+        document.getElementById("totalDoneToday").textContent = `${doneCount}/${state.habits.length}`;
+
+        // 1. Priorities
+        const pWrap = document.getElementById("prioritiesList");
+        pWrap.innerHTML = "";
+        state.priorities.forEach((p, idx) => {
+          const row = document.createElement("div");
+          row.className = "priority-row" + (p.done ? " done" : "");
+
+          const chk = document.createElement("input");
+          chk.type = "checkbox";
+          chk.className = "chk";
+          chk.checked = !!p.done;
+          chk.addEventListener("change", () => {
+            state.priorities[idx].done = chk.checked;
+            saveData("Zaktualizowano priorytet");
+            renderLeftPanel();
+          });
+
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.value = p.text || "";
+          inp.placeholder = `Priorytet #${idx + 1}...`;
+          inp.addEventListener("input", () => {
+            state.priorities[idx].text = inp.value;
+            saveData();
+          });
+
+          row.append(chk, inp);
+          pWrap.appendChild(row);
+        });
+
+        // 2. Habits
+        const hWrap = document.getElementById("habitsList");
+        hWrap.innerHTML = "";
+        if (!state.habits.length) {
+          hWrap.innerHTML = `<div class="section-sub" style="margin-bottom:6px;">Brak nawyków. Dodaj pierwszy poniżej.</div>`;
+        }
+        state.habits.forEach(h => {
+          const doneToday = (h.completedDates || []).includes(today);
+          const streak = calcStreak(h.completedDates);
+          const everDone = (h.completedDates || []).length > 0;
+          const isBroken = !doneToday && streak === 0 && everDone;
+
+          const item = document.createElement("div");
+          item.className = "habit-item" + (doneToday ? " done-today" : (isBroken ? " broken" : ""));
+
+          const left = document.createElement("div");
+          left.className = "habit-left";
+
+          const chk = document.createElement("input");
+          chk.type = "checkbox";
+          chk.className = "chk";
+          chk.checked = doneToday;
+          chk.addEventListener("change", () => {
+            const set = new Set(h.completedDates || []);
+            if (chk.checked) set.add(today); else set.delete(today);
+            h.completedDates = Array.from(set).sort();
+            saveData(chk.checked ? `Odhaczono: ${h.name}` : `Cofnięto: ${h.name}`);
+            renderLeftPanel();
+          });
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "habit-name";
+          nameSpan.textContent = h.name;
+          nameSpan.title = h.name;
+
+          left.append(chk, nameSpan);
+
+          const badge = document.createElement("span");
+          badge.className = "streak-badge" + (streak === 0 ? " zero" : "");
+          badge.textContent = isBroken ? "0d" : `${streak}d`;
+          badge.title = isBroken ? "Seria zerwana" : `Aktualna seria: ${streak} dni`;
+
+          const del = document.createElement("button");
+          del.className = "icon-del";
+          del.textContent = "×";
+          del.title = "Usuń nawyk";
+          del.addEventListener("click", () => {
+            state.habits = state.habits.filter(x => x.id !== h.id);
+            saveData("Usunięto nawyk");
+            renderLeftPanel();
+          });
+
+          item.append(left, badge, del);
+          hWrap.appendChild(item);
+        });
+
+        // 3. Projects
+        const prWrap = document.getElementById("projectsList");
+        prWrap.innerHTML = "";
+        if (!state.projects.length) {
+          prWrap.innerHTML = `<div class="section-sub">Brak aktywnych projektów. Kliknij + Dodaj.</div>`;
+        }
+        state.projects.forEach(p => {
+          const left = daysUntil(p.deadline);
+          const urgent = p.progress < 100 && left !== null && left <= 3;
+
+          const card = document.createElement("div");
+          card.className = "project-card" + (urgent ? " urgent" : "");
+
+          let dlHtml = "Bez terminu";
+          if (p.deadline) {
+            if (p.progress >= 100) dlHtml = `Ukończono (${p.deadline})`;
+            else if (left < 0) dlHtml = `<span class="overdue">Po terminie: ${Math.abs(left)} dni</span>`;
+            else if (left === 0) dlHtml = `<span class="overdue">Termin dziś</span>`;
+            else if (left <= 3) dlHtml = `<span class="overdue">Zostało ${left} dni</span>`;
+            else dlHtml = `Termin: ${p.deadline} (${left}d)`;
+          }
+
+          card.innerHTML = `
+            <div class="project-top">
+              <div class="project-title">${escapeHtml(p.title)}</div>
+              <button class="icon-del" data-del="${p.id}" title="Usuń projekt">×</button>
+            </div>
+            <div class="project-meta">
+              <span>${dlHtml}</span>
+              <strong style="color:#ddd6fe;">${p.progress}%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${p.progress >= 100 ? "done" : ""}" style="width:${p.progress}%"></div>
+            </div>
+            <div class="project-controls">
+              <div style="display:flex; gap:5px;">
+                <button class="btn btn-sm" data-step="-10" data-id="${p.id}">-10%</button>
+                <button class="btn btn-sm" data-step="10" data-id="${p.id}">+10%</button>
+              </div>
+              <button class="btn btn-sm" data-analyze="${p.id}">Rozbij ze Strategiem</button>
+            </div>
+          `;
+
+          card.querySelector(`[data-del="${p.id}"]`).addEventListener("click", () => {
+            state.projects = state.projects.filter(x => x.id !== p.id);
+            saveData("Usunięto projekt");
+            renderLeftPanel();
+          });
+
+          card.querySelectorAll("[data-step]").forEach(b => {
+            b.addEventListener("click", () => {
+              const delta = Number(b.dataset.step);
+              p.progress = Math.max(0, Math.min(100, Number(p.progress) + delta));
+              saveData(`${p.title}: ${p.progress}%`);
+              renderLeftPanel();
+            });
+          });
+
+          card.querySelector(`[data-analyze="${p.id}"]`).addEventListener("click", () => {
+            setMode("strateg");
+            switchTab("terminal");
+            showMobileWorkspace();
+            callGeminiAPI(`Rozbij mój projekt "${p.title}" (obecny postęp: ${p.progress}%, deadline: ${p.deadline || "brak"}) na 3 najbliższe, konkretne bloki robocze do wykonania bez zbędnego planowania.`);
+          });
+
+          prWrap.appendChild(card);
+        });
+      }
+
+      function renderRatingGrid() {
+        const grid = document.getElementById("ratingGrid");
+        grid.innerHTML = "";
+        for (let i = 1; i <= 10; i++) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "rate-btn";
+          if (i === checkinScore) {
+            b.className += i <= 4 ? " selected-low" : " selected-high";
+          }
+          b.textContent = i;
+          b.addEventListener("click", () => {
+            checkinScore = i;
+            document.getElementById("checkinScoreDisplay").textContent = `Ocena: ${i}/10`;
+            renderRatingGrid();
+          });
+          grid.appendChild(b);
+        }
+      }
+
+      function renderChat() {
+        const log = document.getElementById("chatLog");
+        log.innerHTML = "";
+
+        if (!state.chat.length) {
+          log.innerHTML = `
+            <div class="msg model mode-${state.mode}">
+              <div class="msg-head">
+                <span class="msg-role-${state.mode}">Sztab Dowodzenia</span>
+                <span>${todayStr()}</span>
+              </div>
+              <div class="msg-body">
+                <p><strong>Spokojna głowa, czysty fokus.</strong> Twoje priorytety, nawyki, projekty, profil i biblioteka są zawsze pod ręką w tle.</p>
+                <p>Wybierz tryb u góry (<strong>Sierżant</strong> / <strong>Strateg</strong> / <strong>Sceptyk</strong>), skorzystaj ze skrótów poniżej albo po prostu napisz, co masz dziś na głowie.</p>
+              </div>
+            </div>`;
+          return;
+        }
+
+        state.chat.forEach(msg => {
+          const el = document.createElement("div");
+          if (msg.role === "error") {
+            el.className = "msg error";
+            el.innerHTML = `<div class="msg-head"><span>Komunikat</span><span>${msg.time || ""}</span></div><div class="msg-body">${escapeHtml(msg.text)}</div>`;
+            log.appendChild(el);
+            return;
+          }
+
+          const mKey = msg.mode || "sierzant";
+          el.className = msg.role === "user" ? "msg user" : `msg model mode-${mKey}`;
+          const roleLabel = msg.role === "user" ? "Ty" : (MODE_CONFIG[mKey]?.label || "Mentor");
+          const roleClass = msg.role === "user" ? "msg-role-user" : `msg-role-${mKey}`;
+
+          el.innerHTML = `
+            <div class="msg-head">
+              <span class="${roleClass}">${roleLabel}</span>
+              <span>${msg.time || ""}</span>
+            </div>
+            <div class="msg-body">${msg.role === "user" ? escapeHtml(msg.text).replace(/\n/g, "<br>") : renderMarkdown(msg.text)}</div>
+          `;
+
+          if (msg.role === "model") {
+            const footer = document.createElement("div");
+            footer.className = "msg-footer";
+
+            const saveBtn = document.createElement("button");
+            saveBtn.className = "btn btn-sm";
+            saveBtn.textContent = "+ Zapisz wniosek";
+
+            const copyBtn = document.createElement("button");
+            copyBtn.className = "btn btn-sm";
+            copyBtn.textContent = "Kopiuj";
+            copyBtn.addEventListener("click", () => {
+              navigator.clipboard?.writeText(msg.text);
+              copyBtn.textContent = "Skopiowano";
+              setTimeout(() => copyBtn.textContent = "Kopiuj", 1200);
+            });
+
+            footer.append(saveBtn, copyBtn);
+            el.appendChild(footer);
+
+            saveBtn.addEventListener("click", () => {
+              const existing = el.querySelector(".inline-save-box");
+              if (existing) { existing.remove(); return; }
+
+              const box = document.createElement("div");
+              box.className = "inline-save-box";
+              const cleanExcerpt = msg.text.replace(/[#*`>]/g, "").trim().slice(0, 260);
+              box.innerHTML = `
+                <div class="section-title">Zapisz do Dziennika Decyzji</div>
+                <textarea rows="3">${escapeHtml(cleanExcerpt)}</textarea>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <select style="width:140px; font-size:12px;">
+                    <option value="DECYZJA">Decyzja</option>
+                    <option value="DYSCYPLINA">Dyscyplina</option>
+                    <option value="NAUKA">Nauka</option>
+                    <option value="PROJEKT">Projekt</option>
+                    <option value="MINDSET">Mindset</option>
+                  </select>
+                  <label style="display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+                    <input type="checkbox" class="chk" checked /> Przypnij do pamięci AI
+                  </label>
+                  <button class="btn btn-yellow btn-sm" data-confirm-save style="margin-left:auto;">Zapisz</button>
+                  <button class="btn btn-sm" data-cancel-save>Anuluj</button>
+                </div>
+              `;
+
+              box.querySelector("[data-cancel-save]").addEventListener("click", () => box.remove());
+              box.querySelector("[data-confirm-save]").addEventListener("click", () => {
+                const txt = box.querySelector("textarea").value.trim();
+                const tag = box.querySelector("select").value;
+                const pinned = box.querySelector('input[type="checkbox"]').checked;
+                if (!txt) return;
+                state.journal.unshift({
+                  id: uid(),
+                  date: todayStr(),
+                  tag,
+                  text: txt,
+                  pinned
+                });
+                saveData("Zapisano wniosek do dziennika");
+                renderJournal();
+                box.remove();
+                saveBtn.textContent = "✓ Zapisano";
+              });
+
+              el.appendChild(box);
+            });
+          }
+
+          log.appendChild(el);
+        });
+
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function renderProfile() {
+        document.getElementById("profIdentity").value = state.profile.identity || "";
+        document.getElementById("profGoals").value = state.profile.goals || "";
+        document.getElementById("profWeaknesses").value = state.profile.weaknesses || "";
+        document.getElementById("profRules").value = state.profile.rules || "";
+      }
+
+      function renderJournal() {
+        const list = document.getElementById("journalList");
+        const filterTag = document.getElementById("journalFilterTag").value;
+        const pinBtn = document.getElementById("journalFilterPinnedBtn");
+        pinBtn.className = "btn btn-sm" + (journalOnlyPinned ? " btn-yellow" : "");
+
+        const items = state.journal.filter(item => {
+          if (filterTag !== "ALL" && item.tag !== filterTag) return false;
+          if (journalOnlyPinned && !item.pinned) return false;
+          return true;
+        });
+
+        list.innerHTML = "";
+        if (!items.length) {
+          list.innerHTML = `<div class="section-sub">Brak wpisów spełniających filtr.</div>`;
+          return;
+        }
+
+        items.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "card" + (item.pinned ? " pinned" : "");
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+              <div style="display:flex; gap:8px; align-items:center;">
+                <span class="tag-badge">${escapeHtml(item.tag)}</span>
+                <span class="section-sub">${escapeHtml(item.date)}</span>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button class="btn btn-sm ${item.pinned ? "btn-yellow" : ""}" data-pin>${item.pinned ? "Przypięte do AI" : "Przypnij do AI"}</button>
+                <button class="icon-del" data-del title="Usuń wpis">×</button>
+              </div>
+            </div>
+            <div style="white-space:pre-wrap; font-size:13px;">${escapeHtml(item.text)}</div>
+          `;
+
+          card.querySelector("[data-pin]").addEventListener("click", () => {
+            item.pinned = !item.pinned;
+            saveData(item.pinned ? "Przypięto do pamięci AI" : "Odpięto z pamięci AI");
+            renderJournal();
+          });
+
+          card.querySelector("[data-del]").addEventListener("click", () => {
+            state.journal = state.journal.filter(x => x.id !== item.id);
+            saveData("Usunięto wpis z dziennika");
+            renderJournal();
+          });
+
+          list.appendChild(card);
+        });
+      }
+
+      function renderLibrary() {
+        document.getElementById("booksCount").textContent = `${state.books.length} pozycji`;
+        const bList = document.getElementById("booksList");
+        bList.innerHTML = "";
+        if (!state.books.length) {
+          bList.innerHTML = `<div class="section-sub">Brak książek. Dodaj tytuły, z których mentor ma czerpać koncepcje.</div>`;
+        }
+        state.books.forEach(b => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.style.padding = "12px 14px";
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; gap:8px;">
+              <div>
+                <div style="font-weight:600; color:var(--white);">${escapeHtml(b.title)}</div>
+                <div class="section-sub" style="color:var(--peach);">${escapeHtml(b.author || "Autor nieznany")}</div>
+                ${b.focus ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">${escapeHtml(b.focus)}</div>` : ""}
+              </div>
+              <button class="icon-del" data-del title="Usuń książkę">×</button>
+            </div>
+          `;
+          card.querySelector("[data-del]").addEventListener("click", () => {
+            state.books = state.books.filter(x => x.id !== b.id);
+            saveData("Usunięto książkę");
+            renderLibrary();
+          });
+          bList.appendChild(card);
+        });
+
+        const qList = document.getElementById("quotesList");
+        qList.innerHTML = "";
+        if (!state.quotes.length) {
+          qList.innerHTML = `<div class="section-sub">Sejf jest pusty. Wklej cytat albo zaimportuj plik .txt / .md.</div>`;
+        }
+        state.quotes.forEach(q => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.style.padding = "12px 14px";
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
+              <div>
+                <div style="font-size:13px; margin-bottom:4px;">„${escapeHtml(q.text)}”</div>
+                <div class="section-sub" style="color:var(--peach);">— ${escapeHtml(q.source || "Własna notatka")}</div>
+              </div>
+              <button class="icon-del" data-del title="Usuń cytat">×</button>
+            </div>
+          `;
+          card.querySelector("[data-del]").addEventListener("click", () => {
+            state.quotes = state.quotes.filter(x => x.id !== q.id);
+            saveData("Usunięto cytat");
+            renderLibrary();
+          });
+          qList.appendChild(card);
+        });
+      }
+
+      function renderSettings() {
+        document.getElementById("apiKeyInput").value = secrets.apiKey || "";
+        document.getElementById("modelSelect").value = secrets.model || "gemini-2.5-flash";
+        document.getElementById("customModelInput").value = secrets.customModel || "";
+        document.getElementById("ghTokenInput").value = secrets.ghToken || "";
+        document.getElementById("ghGistIdInput").value = secrets.ghGistId || "";
+        document.getElementById("customModelWrap").style.opacity = secrets.model === "custom" ? "1" : "0.45";
+      }
+
+      // ===== NAVIGATION & ACTIONS =====
+      function setMode(mode) {
+        state.mode = mode;
+        saveData(`Tryb: ${MODE_CONFIG[mode].label}`);
+        renderTopBar();
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll(".nav-tab").forEach(t => {
+          t.classList.toggle("active", t.dataset.tab === tabName);
+        });
+        document.querySelectorAll(".tab-pane").forEach(p => {
+          p.classList.toggle("active", p.id === `tab-${tabName}`);
+        });
+      }
+
+      function showMobileWorkspace() {
+        document.getElementById("leftPanel").classList.add("mobile-hidden");
+        document.getElementById("workspacePanel").classList.remove("mobile-hidden");
+        document.getElementById("mobOpsBtn").classList.remove("active");
+        document.getElementById("mobWorkBtn").classList.add("active");
+      }
+
+      function showMobileOps() {
+        document.getElementById("leftPanel").classList.remove("mobile-hidden");
+        document.getElementById("workspacePanel").classList.add("mobile-hidden");
+        document.getElementById("mobOpsBtn").classList.add("active");
+        document.getElementById("mobWorkBtn").classList.remove("active");
+      }
+
+      function triggerAIFuel() {
+        switchTab("terminal");
+        showMobileWorkspace();
+
+        const hasVault = state.quotes.length > 0;
+        const pickedQuote = hasVault ? state.quotes[Math.floor(Math.random() * state.quotes.length)] : null;
+        const pickedBook = state.books.length ? state.books[Math.floor(Math.random() * state.books.length)] : null;
+
+        let prompt = "ODPAL PALIWO: Daj mi konkretny zastrzyk wiedzy rozwojowej (model mentalny, zasada psychologiczna lub konkretna teza z jednej z moich książek) dopasowany do mojego obecnego stanu operacyjnego. Zero taniego coachingu. ";
+        if (pickedQuote && Math.random() < 0.55) {
+          prompt += `Oprzyj się dosłownie na tym cytacie z mojego Sejfu: "${pickedQuote.text}" (${pickedQuote.source || "Sejf"}). `;
+        } else if (pickedBook) {
+          prompt += `Sięgnij po konkretny mechanizm lub myśl z książki "${pickedBook.title}" (${pickedBook.author || ""}). `;
+        }
+        prompt += "Format: 1) Cytat / Zasada, 2) Jak to przełożyć na moje dzisiejsze zadania, 3) Jedno konkretne pytanie: jak wdrożę to dzisiaj?";
+
+        callGeminiAPI("Paliwo AI (książki / sejf → wdrożenie dziś)", prompt);
+      }
+
+      // ===== GITHUB GIST SYNC =====
+      async function pushToGist() {
+        const token = secrets.ghToken.trim();
+        const out = document.getElementById("syncStatusOutput");
+        if (!token) {
+          out.style.color = "var(--peach)";
+          out.textContent = "Brak tokenu GitHub.";
+          switchTab("ustawienia");
+          return;
+        }
+        out.style.color = "var(--accent)";
+        out.textContent = "Wysyłanie...";
+        setStatus("Sync Push do GitHub Gist...", "ok");
+
+        const payload = {
+          description: "WINTER ARC // Sztab Dowodzenia — Backup danych",
+          public: false,
+          files: {
+            "winter-arc-data.json": {
+              content: JSON.stringify(state, null, 2)
+            }
+          }
+        };
+
+        try {
+          const gistId = secrets.ghGistId.trim();
+          const url = gistId ? `https://api.github.com/gists/${encodeURIComponent(gistId)}` : "https://api.github.com/gists";
+          const method = gistId ? "PATCH" : "POST";
+
+          const resp = await fetch(url, {
+            method,
+            headers: {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const json = await resp.json();
+          if (!resp.ok) throw new Error(json.message || `HTTP ${resp.status}`);
+
+          if (!gistId && json.id) {
+            secrets.ghGistId = json.id;
+            saveSecrets();
+            document.getElementById("ghGistIdInput").value = json.id;
+          }
+
+          out.style.color = "#c4b5fd";
+          out.textContent = `Zsynchronizowano (${timeStr()})`;
+          setStatus(`Sync Push OK (${timeStr()})`, "ok");
+        } catch (err) {
+          out.style.color = "var(--peach)";
+          out.textContent = `Błąd Push: ${err.message}`;
+          setStatus("Błąd Sync Push", "err");
+        }
+      }
+
+      async function pullFromGist() {
+        const token = secrets.ghToken.trim();
+        const gistId = secrets.ghGistId.trim();
+        const out = document.getElementById("syncStatusOutput");
+        if (!token || !gistId) {
+          out.style.color = "var(--peach)";
+          out.textContent = "Wpisz token oraz Gist ID.";
+          return;
+        }
+        out.style.color = "var(--accent)";
+        out.textContent = "Pobieranie...";
+        setStatus("Sync Pull z GitHub Gist...", "ok");
+
+        try {
+          const resp = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+            headers: {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github+json"
+            }
+          });
+          const json = await resp.json();
+          if (!resp.ok) throw new Error(json.message || `HTTP ${resp.status}`);
+
+          const file = json.files?.["winter-arc-data.json"];
+          if (!file || !file.content) throw new Error("Nie znaleziono pliku winter-arc-data.json w tym Gist.");
+
+          const parsed = JSON.parse(file.content);
+          const base = defaultData();
+          state = { ...base, ...parsed, profile: { ...base.profile, ...(parsed.profile || {}) } };
+          saveData(`Sync Pull OK (${timeStr()})`);
+          renderAll();
+
+          out.style.color = "#c4b5fd";
+          out.textContent = `Pobrano dane (${timeStr()})`;
+        } catch (err) {
+          out.style.color = "var(--peach)";
+          out.textContent = `Błąd Pull: ${err.message}`;
+          setStatus("Błąd Sync Pull", "err");
+        }
+      }
+
+      // ===== EVENT BINDINGS =====
+      document.querySelectorAll("#modeSwitcher .mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => setMode(btn.dataset.mode));
+      });
+
+      document.querySelectorAll("#navTabs .nav-tab").forEach(tab => {
+        tab.addEventListener("click", () => switchTab(tab.dataset.tab));
+      });
+
+      document.getElementById("apiStatusPill").addEventListener("click", () => {
+        switchTab("ustawienia");
+        showMobileWorkspace();
+      });
+
+      document.getElementById("topFuelBtn").addEventListener("click", triggerAIFuel);
+      document.getElementById("aiFuelBtn").addEventListener("click", triggerAIFuel);
+
+      document.getElementById("topSyncBtn").addEventListener("click", () => {
+        if (secrets.ghToken.trim()) {
+          pushToGist();
+        } else {
+          switchTab("ustawienia");
+          showMobileWorkspace();
+          setStatus("Skonfiguruj GitHub Gist Sync w Ustawieniach", "err");
+        }
+      });
+
+      document.getElementById("mobOpsBtn").addEventListener("click", showMobileOps);
+      document.getElementById("mobWorkBtn").addEventListener("click", showMobileWorkspace);
+
+      const addHabit = () => {
+        const inp = document.getElementById("newHabitInput");
+        const val = inp.value.trim();
+        if (!val) return;
+        state.habits.push({ id: uid(), name: val, completedDates: [] });
+        inp.value = "";
+        saveData("Dodano nawyk");
+        renderLeftPanel();
+      };
+      document.getElementById("addHabitBtn").addEventListener("click", addHabit);
+      document.getElementById("newHabitInput").addEventListener("keydown", e => {
+        if (e.key === "Enter") addHabit();
+      });
+
+      document.getElementById("toggleCheckinBtn").addEventListener("click", () => {
+        document.getElementById("checkinBox").classList.toggle("open");
+        renderRatingGrid();
+      });
+      document.getElementById("cancelCheckinBtn").addEventListener("click", () => {
+        document.getElementById("checkinBox").classList.remove("open");
+      });
+      document.getElementById("submitCheckinBtn").addEventListener("click", () => {
+        const today = todayStr();
+        const note = document.getElementById("checkinNote").value.trim();
+        const done = state.habits.filter(h => (h.completedDates || []).includes(today)).length;
+        const habitsSummary = `${done}/${state.habits.length}`;
+
+        state.checkins.push({
+          id: uid(),
+          date: today,
+          score: checkinScore,
+          habitsSummary,
+          note
+        });
+        saveData("Zapisano Check-in");
+
+        document.getElementById("checkinNote").value = "";
+        document.getElementById("checkinBox").classList.remove("open");
+
+        switchTab("terminal");
+        showMobileWorkspace();
+
+        const report = `WIECZORNY CHECK-IN (${today})\nOcena dnia: ${checkinScore}/10 | Nawyki: ${habitsSummary}\nRaport: ${note || "(brak komentarza — sam zobacz po statystykach)"}\n\nRozlicz mnie z tego dnia bez taryfy ulgowej i zadaj mi 1-2 celne pytania przed jutrem.`;
+        callGeminiAPI(report);
+      });
+
+      document.getElementById("toggleProjectFormBtn").addEventListener("click", () => {
+        document.getElementById("projectAddForm").classList.toggle("hidden");
+      });
+      document.getElementById("cancelProjectBtn").addEventListener("click", () => {
+        document.getElementById("projectAddForm").classList.add("hidden");
+      });
+      document.getElementById("saveProjectBtn").addEventListener("click", () => {
+        const title = document.getElementById("projTitleInput").value.trim();
+        const deadline = document.getElementById("projDeadlineInput").value;
+        const progress = Math.max(0, Math.min(100, Number(document.getElementById("projProgressInput").value) || 0));
+        if (!title) return;
+        state.projects.push({ id: uid(), title, deadline, progress });
+        document.getElementById("projTitleInput").value = "";
+        document.getElementById("projDeadlineInput").value = "";
+        document.getElementById("projProgressInput").value = "0";
+        document.getElementById("projectAddForm").classList.add("hidden");
+        saveData("Dodano projekt");
+        renderLeftPanel();
+      });
+
+      const sendChat = () => {
+        const inp = document.getElementById("chatInput");
+        const val = inp.value.trim();
+        if (!val || isGenerating) return;
+        inp.value = "";
+        callGeminiAPI(val);
+      };
+      document.getElementById("sendBtn").addEventListener("click", sendChat);
+      document.getElementById("chatInput").addEventListener("keydown", e => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendChat();
+        }
+      });
+
+      document.querySelectorAll("[data-quick]").forEach(b => {
+        b.addEventListener("click", () => callGeminiAPI(b.dataset.quick));
+      });
+
+      document.getElementById("clearChatBtn").addEventListener("click", function () {
+        if (!clearChatArmed) {
+          clearChatArmed = true;
+          this.textContent = "Potwierdź reset?";
+          this.classList.add("btn-red");
+          setTimeout(() => {
+            clearChatArmed = false;
+            this.textContent = "Nowa sesja";
+            this.classList.remove("btn-red");
+          }, 3000);
+          return;
+        }
+        clearChatArmed = false;
+        this.textContent = "Nowa sesja";
+        this.classList.remove("btn-red");
+        state.chat = [];
+        saveData("Wyczyszczono historię rozmowy (pamięć zachowana)");
+        renderChat();
+      });
+
+      ["profIdentity", "profGoals", "profWeaknesses", "profRules"].forEach(id => {
+        document.getElementById(id).addEventListener("input", () => {
+          state.profile.identity = document.getElementById("profIdentity").value;
+          state.profile.goals = document.getElementById("profGoals").value;
+          state.profile.weaknesses = document.getElementById("profWeaknesses").value;
+          state.profile.rules = document.getElementById("profRules").value;
+          saveData("Zapisano profil");
+        });
+      });
+
+      document.getElementById("addJournalBtn").addEventListener("click", () => {
+        const txt = document.getElementById("journalTextInput").value.trim();
+        if (!txt) return;
+        state.journal.unshift({
+          id: uid(),
+          date: todayStr(),
+          tag: document.getElementById("journalTagInput").value,
+          text: txt,
+          pinned: document.getElementById("journalPinInput").checked
+        });
+        document.getElementById("journalTextInput").value = "";
+        saveData("Dodano wpis do dziennika");
+        renderJournal();
+      });
+      document.getElementById("journalFilterTag").addEventListener("change", renderJournal);
+      document.getElementById("journalFilterPinnedBtn").addEventListener("click", () => {
+        journalOnlyPinned = !journalOnlyPinned;
+        renderJournal();
+      });
+
+      document.getElementById("addBookBtn").addEventListener("click", () => {
+        const title = document.getElementById("bookTitleInput").value.trim();
+        if (!title) return;
+        state.books.unshift({
+          id: uid(),
+          title,
+          author: document.getElementById("bookAuthorInput").value.trim(),
+          focus: document.getElementById("bookFocusInput").value.trim()
+        });
+        document.getElementById("bookTitleInput").value = "";
+        document.getElementById("bookAuthorInput").value = "";
+        document.getElementById("bookFocusInput").value = "";
+        saveData("Dodano książkę do biblioteki");
+        renderLibrary();
+      });
+
+      document.getElementById("addQuoteBtn").addEventListener("click", () => {
+        const text = document.getElementById("quoteTextInput").value.trim();
+        if (!text) return;
+        state.quotes.unshift({
+          id: uid(),
+          text,
+          source: document.getElementById("quoteSourceInput").value.trim() || "Własna notatka"
+        });
+        document.getElementById("quoteTextInput").value = "";
+        document.getElementById("quoteSourceInput").value = "";
+        saveData("Dodano cytat do sejfu");
+        renderLibrary();
+      });
+
+      document.getElementById("randomVaultBtn").addEventListener("click", () => {
+        const box = document.getElementById("fuelSpotlight");
+        if (!state.quotes.length) {
+          setStatus("Sejf cytatów jest pusty", "err");
+          return;
+        }
+        const pick = state.quotes[Math.floor(Math.random() * state.quotes.length)];
+        document.getElementById("fuelSpotlightQuote").textContent = `„${pick.text}”`;
+        document.getElementById("fuelSpotlightSource").textContent = `— ${pick.source || "Sejf"}`;
+        box.classList.remove("hidden");
+      });
+
+      document.getElementById("importQuotesFile").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const content = await file.text();
+        const blocks = content.includes("\n\n")
+          ? content.split(/\n\s*\n/)
+          : content.split(/\n/);
+        let added = 0;
+        blocks.forEach(raw => {
+          const clean = raw.replace(/^[-*>#\s]+/, "").trim();
+          if (clean.length >= 6) {
+            state.quotes.unshift({ id: uid(), text: clean, source: file.name });
+            added++;
+          }
+        });
+        e.target.value = "";
+        saveData(`Zaimportowano ${added} wpisów z ${file.name}`);
+        renderLibrary();
+      });
+
+      document.getElementById("toggleKeyVisBtn").addEventListener("click", function () {
+        const inp = document.getElementById("apiKeyInput");
+        const isPwd = inp.type === "password";
+        inp.type = isPwd ? "text" : "password";
+        this.textContent = isPwd ? "Ukryj" : "Pokaż";
+      });
+
+      document.getElementById("modelSelect").addEventListener("change", () => {
+        const val = document.getElementById("modelSelect").value;
+        document.getElementById("customModelWrap").style.opacity = val === "custom" ? "1" : "0.45";
+      });
+
+      document.getElementById("saveApiBtn").addEventListener("click", () => {
+        secrets.apiKey = document.getElementById("apiKeyInput").value.trim();
+        secrets.model = document.getElementById("modelSelect").value;
+        secrets.customModel = document.getElementById("customModelInput").value.trim();
+        saveSecrets();
+        setStatus("Zapisano ustawienia Gemini API", "ok");
+        document.getElementById("apiTestOutput").textContent = "Zapisano lokalnie.";
+        document.getElementById("apiTestOutput").style.color = "#c4b5fd";
+      });
+
+      document.getElementById("testApiBtn").addEventListener("click", async () => {
+        secrets.apiKey = document.getElementById("apiKeyInput").value.trim();
+        secrets.model = document.getElementById("modelSelect").value;
+        secrets.customModel = document.getElementById("customModelInput").value.trim();
+        saveSecrets();
+
+        const out = document.getElementById("apiTestOutput");
+        if (!secrets.apiKey) {
+          out.style.color = "var(--peach)";
+          out.textContent = "Wklej najpierw klucz API.";
+          return;
+        }
+        const model = getActiveModel();
+        out.style.color = "#c4b5fd";
+        out.textContent = `Testowanie ${model}...`;
+
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(secrets.apiKey)}`;
+          const resp = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ role: "user", parts: [{ text: "Odpowiedz wyłącznie jednym słowem: GOTOWY" }] }]
+            })
+          });
+          const json = await resp.json();
+          if (!resp.ok) throw new Error(json?.error?.message || `HTTP ${resp.status}`);
+          out.style.color = "#c4b5fd";
+          out.textContent = `Połączono — ${model} działa.`;
+          setStatus(`Gemini API OK (${model})`, "ok");
+        } catch (err) {
+          out.style.color = "var(--peach)";
+          out.textContent = `Błąd: ${err.message}`;
+          setStatus("Test API nieudany", "err");
+        }
+      });
+
+      document.getElementById("saveSyncBtn").addEventListener("click", () => {
+        secrets.ghToken = document.getElementById("ghTokenInput").value.trim();
+        secrets.ghGistId = document.getElementById("ghGistIdInput").value.trim();
+        saveSecrets();
+        document.getElementById("syncStatusOutput").style.color = "#c4b5fd";
+        document.getElementById("syncStatusOutput").textContent = "Zapisano konfigurację Sync.";
+        setStatus("Zapisano token Sync", "ok");
+      });
+      document.getElementById("gistPushBtn").addEventListener("click", () => {
+        secrets.ghToken = document.getElementById("ghTokenInput").value.trim();
+        secrets.ghGistId = document.getElementById("ghGistIdInput").value.trim();
+        saveSecrets();
+        pushToGist();
+      });
+      document.getElementById("gistPullBtn").addEventListener("click", () => {
+        secrets.ghToken = document.getElementById("ghTokenInput").value.trim();
+        secrets.ghGistId = document.getElementById("ghGistIdInput").value.trim();
+        saveSecrets();
+        pullFromGist();
+      });
+
+      document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `winter-arc-backup-${todayStr()}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        setStatus("Wyeksportowano backup JSON", "ok");
+      });
+
+      document.getElementById("importJsonFile").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          const base = defaultData();
+          state = { ...base, ...parsed, profile: { ...base.profile, ...(parsed.profile || {}) } };
+          saveData("Zaimportowano backup JSON");
+          renderAll();
+        } catch {
+          setStatus("Błąd: nieprawidłowy plik JSON", "err");
+        }
+        e.target.value = "";
+      });
+
+      document.getElementById("wipeAllBtn").addEventListener("click", function () {
+        if (!wipeAllArmed) {
+          wipeAllArmed = true;
+          this.textContent = "Kliknij ponownie, aby usunąć wszystko";
+          this.classList.add("btn-red");
+          setTimeout(() => {
+            wipeAllArmed = false;
+            this.textContent = "Resetuj wszystkie dane";
+            this.classList.remove("btn-red");
+          }, 4000);
+          return;
+        }
+        wipeAllArmed = false;
+        this.textContent = "Resetuj wszystkie dane";
+        this.classList.remove("btn-red");
+        state = defaultData();
+        saveData("Zresetowano bazę danych");
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
